@@ -131,6 +131,15 @@
   .compare .y { color: var(--accent); font-weight: 700; font-size: 18px; }
   .compare .n { color: var(--muted); font-size: 18px; }
   .compare .m { color: var(--ink2); font-size: 13px; }
+  .demo { padding-top: 0; }
+  .demo video { display: block; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 12px 0 0; color: var(--ink2); max-width: 760px; }
+  .faq a { color: var(--accent); }
   .soon { display: none; }
   body.unreleased .released { display: none; }
   body.unreleased .soon { display: inline-flex; }
@@ -168,6 +177,7 @@
       <a href="#phone" class="hide-sm">Phone</a>
       <a href="#voice" class="hide-sm">Voice</a>
       <a href="#privacy" class="hide-sm">Privacy</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
       <a href="#install">Install</a>
       <a href="app/" title="Use Pilothouse from this browser (pair once with your computer)">Web app</a>
       <a href="https://github.com/aemresrbyk/pilothouse" class="released">GitHub</a>
@@ -223,6 +233,14 @@
     </div>
   </div>
 </header>
+
+<section class="demo" aria-label="Demo video">
+  <div class="wrap">
+    <video controls playsinline preload="none" poster="media/demo-poster.jpg" aria-label="50-second demo of Pilothouse">
+      <source src="media/demo.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
 
 <section id="why">
   <div class="wrap">
@@ -366,6 +384,20 @@
       <div class="card"><h3>Between your devices</h3><p>End-to-end encrypted with keys only your computer and your paired devices hold. The relay in between only passes sealed messages and keeps nothing. Each device has its own key you can remove any time.</p></div>
       <div class="card"><h3>Read the code</h3><p>MIT licensed, every line on GitHub. <a href="privacy.html" style="color: var(--accent)">Privacy policy</a>.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Does my code leave my computer?</summary><p>No. Your code, prompts and terminal output stay on your computer and the devices you paired. When you use the phone or the web app, every message is end-to-end encrypted, so the relay in between only passes sealed messages it can’t read. Details are on the <a href="security.html">security page</a>.</p></details>
+    <details><summary>Do I need an API key or a new account?</summary><p>No. Pilothouse runs the agent CLIs you already use, with their own logins and plans. There is no Pilothouse account, and it never reads your agents’ credentials.</p></details>
+    <details><summary>Which agents does it work with?</summary><p>Claude Code, Codex, Gemini CLI, Antigravity and opencode. Each tab runs one of them in a real terminal, with the model and flags you pick.</p></details>
+    <details><summary>Can someone else approve commands on my computer?</summary><p>Only a device you paired with a one-time QR code and then allowed on the computer after checking the security code. Risky commands such as rm -rf or a force-push need two taps (and Face ID on the iPhone), and you can remove a device any time.</p></details>
+    <details><summary>Does it change how my agents behave?</summary><p>No. It starts the real CLI in a real terminal, exactly as you would. Flags that let an agent act without asking are off by default and shown in red when you turn them on.</p></details>
+    <details><summary>Do I need the phone?</summary><p>No. The desktop app works on its own, and remote control stays off until you turn it on in Settings.</p></details>
+    <details><summary>Is it really free? What’s the catch?</summary><p>It’s free and MIT licensed. I built it for my own work, it costs nothing to run, and there is no paid plan, no ads and no data collection. You still pay your agent providers as usual.</p></details>
+    <details><summary>Why does Windows show a warning?</summary><p>The Windows build isn’t code-signed yet, so SmartScreen asks once: click More info, then Run anyway (<a href="support.html#windows">more on this</a>). The macOS app is signed and notarized by Apple.</p></details>
   </div>
 </section>
 
