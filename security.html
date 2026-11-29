@@ -31,9 +31,9 @@
 <main>
 <a class="back" href="./"><img src="logo.svg" alt="">Pilothouse</a>
 <h1>Security</h1>
-<div class="date">Last updated: 17 November 2026 · How remote control works, what can reach your computer, and what we can never see</div>
+<div class="date">Last updated: 29 November 2026 · How remote control works, what can reach your computer, and what I can never see</div>
 
-<div class="box"><p><strong>In short:</strong> remote control is off until you turn it on. Only devices you pair with a one-time QR code can reach your computer. Through the relay, every message is end-to-end encrypted, so neither the relay nor we can read or change it. Risky commands need an extra confirmation, a prompt that changed is never approved by an old tap, and every remote action is logged on your computer.</p></div>
+<div class="box"><p><strong>In short:</strong> remote control is off until you turn it on. Only devices you pair with a one-time QR code can reach your computer. Through the relay, every message is end-to-end encrypted, so neither the relay nor I can read or change it. Risky commands need an extra confirmation, a prompt that changed is never approved by an old tap, and every remote action is logged on your computer.</p></div>
 
 <h2>What can reach your computer</h2>
 <ul>
@@ -56,6 +56,27 @@
 <tr><td>Read or change requests and replies: each is sealed with AES-256-GCM using a key only your computer and that device hold, bound to the device id, with a timestamp and a nonce against replays.</td><td>See IP addresses, and the size and timing of sealed messages (Cloudflare runs it).</td></tr>
 <tr><td>Store anything: it passes sealed messages along and keeps no logs.</td><td>Pass two numbers to Apple for the iPhone Live Activity (agents needing you, agents working), because the system draws it unencrypted.</td></tr>
 </table>
+
+<h2>How pairing hands over the keys</h2>
+<ul>
+<li>There is no account and no key server. The QR code carries the computer’s room id and a one-time pairing code (24 random bytes). In the web link they sit after the <code>#</code>, so the website never receives them.</li>
+<li>The device seals its pairing request with AES-256-GCM under a key derived from that code (SHA-256 of the code). Only someone who saw the QR can produce it, and you still have to press Allow on the computer after comparing the 6-digit code.</li>
+<li>On Allow, the computer makes a fresh random 256-bit key and a random token for that device and sends both back inside the sealed reply. Every later message uses that per-device key.</li>
+<li>Keys are kept in <code>~/.pilothouse/remote.json</code> (readable only by your user) on the computer, in the Keychain on the iPhone, and in the browser’s local storage for the web app.</li>
+<li>Over Tailscale, traffic is carried inside your tailnet’s WireGuard tunnel and every request needs the device token.</li>
+</ul>
+
+<h2>Limits</h2>
+<p>Approving shell commands from a phone is something an attacker would want to abuse, so here is what this design does not protect against:</p>
+<ul>
+<li><strong>A compromised computer</strong> can do anything: it holds the keys, and your agents run there anyway.</li>
+<li><strong>A stolen, unlocked phone or browser</strong> that is paired can approve prompts. Risky commands still need Face ID on the iPhone, but the web app has no biometric step. Remove the device in Settings → Remote control and it is locked out at once.</li>
+<li><strong>A compromised relay</strong> cannot read or forge messages, but it can drop or delay them and see IP addresses, sizes and timing.</li>
+<li><strong>The web app is code served by usepilothouse.com.</strong> If that site were taken over, changed code could read the key stored in your browser. The iPhone app does not have this risk; the site is open source and served from GitHub Pages.</li>
+<li><strong>No forward secrecy:</strong> each device keeps one key until you remove it. If a key leaked, recorded traffic for that device could be decrypted. Removing and re-pairing the device makes a new key.</li>
+<li><strong>Tailscale</strong> trusts your tailnet: anyone you add to it can reach the port, though they still need a paired device’s token.</li>
+<li><strong>Someone who sees your QR within its 10 minutes</strong> can request pairing; the Allow dialog with the matching code and the device name is the check, so read it before allowing.</li>
+</ul>
 
 <h2>Approving from a phone, safely</h2>
 <ul>
