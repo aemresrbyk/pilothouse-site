@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilothouse — one window for every coding agent</title>
-<meta name="description" content="One cockpit for terminal AI agents (Claude Code, Codex, Antigravity, Gemini CLI, opencode) on macOS, Windows and Linux: tabbed terminals, an Inbox for everything they ask, hand-off between agents, on-device voice, and an iPhone app to approve from anywhere. Free, open source, collects nothing.">
+<meta name="description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Gemini CLI, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
 <meta property="og:title" content="Pilothouse">
-<meta property="og:description" content="One window for every coding agent, and your phone: tabbed terminals, an Inbox, hand-off between agents, on-device voice, approvals from your iPhone. Free and open source.">
+<meta property="og:description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Gemini CLI, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
 <meta property="og:image" content="https://usepilothouse.com/og.png">
 <meta property="og:url" content="https://usepilothouse.com/">
 <meta property="og:type" content="website">
@@ -51,6 +51,7 @@
   .meta { margin-top: 16px; font-size: 13px; color: var(--muted); }
 
   /* App illustration */
+  .window.shot { display: block; width: 100%; height: auto; padding: 0; }
   .window { margin: 56px auto 0; max-width: 920px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); box-shadow: 0 40px 120px -40px rgba(200,255,46,.14), 0 20px 60px rgba(0,0,0,.5); overflow: hidden; text-align: left; }
   .titlebar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .lights i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #3A3F4E; }
@@ -208,33 +209,10 @@
         Star on GitHub
       </a>
     </div>
-    <p class="meta">Free &amp; open source (MIT) · No account, collects nothing · macOS 12+ (Apple Silicon, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>; signed &amp; notarized) · Windows x64 (<a href="support.html#windows" style="color: inherit">SmartScreen asks once</a>) · Linux x64 (AppImage, .deb) · Web app in any browser, nothing to install</p>
+    <p class="meta">Free &amp; open source (MIT) · No account, collects nothing · macOS 12+ (Apple Silicon, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>; signed &amp; notarized) · Windows x64 (<a href="support.html#windows" style="color: inherit">SmartScreen asks once</a>) · Linux x64 (<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" style="color: inherit">AppImage</a>, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-amd64-linux.deb" style="color: inherit">.deb</a>) · Web app in any browser, nothing to install</p>
 
-    <div class="window" role="img" aria-label="Illustration of the Pilothouse window with three project tabs and their status dots">
-      <div class="titlebar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <div class="tabs">
-          <div class="tab on"><span class="dot work"></span>api-server · claude</div>
-          <div class="tab"><span class="dot wait"></span>web-app · codex</div>
-          <div class="tab"><span class="dot done"></span>docs · opencode</div>
-          <div class="tab"><span class="dot done"></span>cli · antigravity</div>
-        </div>
-      </div>
-      <div class="term mono">
-        <div><span class="p">❯</span> claude --continue</div>
-        <div class="m">  Reading src/routes/users.ts …</div>
-        <div>  Found the N+1 query in <span class="y">getUsersWithTeams()</span>.</div>
-        <div>  Rewriting it as a single join and adding a regression test.</div>
-        <div class="g">  ✓ 14 tests passed</div>
-        <div class="m">  ⌘I → Inbox: web-app is waiting for your approval</div>
-        <div><span class="p">❯</span> <span class="caret"></span></div>
-      </div>
-    </div>
-    <div class="legend">
-      <span><i class="dot work"></i>working</span>
-      <span><i class="dot wait"></i>needs your approval</span>
-      <span><i class="dot done"></i>finished while you were away</span>
-    </div>
+    <img class="window shot" src="media/demo.gif" width="900" height="622" alt="Three agents working in Pilothouse; one asks for approval, its tab dot turns amber and the Inbox answers it">
+
   </div>
 </header>
 
@@ -264,10 +242,9 @@
         <tbody>
           <tr><td>Several agents side by side in one window</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
           <tr><td>One Inbox for every approval, across agents and projects</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-          <tr><td>Answer from your phone or any browser</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="m">Some</span></td></tr>
+          <tr><td>Answer from your phone or any browser</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="m">Its own agent only</span></td></tr>
           <tr><td>Hand the work to another agent when one hits its limit</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
           <tr><td>Two agents debate a plan</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-          <tr><td>Free and open source</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="m">Varies</span></td><td><span class="m">Varies</span></td></tr>
         </tbody>
       </table>
     </div>
