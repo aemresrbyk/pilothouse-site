@@ -50,8 +50,9 @@
   .cta .btn { justify-content: center; min-height: 48px; white-space: nowrap; }
   @media (max-width: 860px) { .cta-row.four { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .cta-row.three { grid-template-columns: 1fr; } }
-  .ph-badge { text-align: center; margin: 18px 0 0; }
-  .ph-badge img { display: inline-block; vertical-align: middle; }
+  .ph-badge { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+  .ph-badge img { display: block; }
+  @media (max-width: 560px) { .ph-badge img { height: 44px; width: auto; } }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
   .btn.primary { background: var(--accent); border: 0; color: var(--on-accent); }
   .btn:hover { filter: brightness(1.08); }
@@ -250,7 +251,7 @@
         mine.parentNode.prepend(mine);
       })();
     </script>
-    <p class="ph-badge"><a href="https://www.producthunt.com/products/pilothouse" title="Pilothouse on Product Hunt"><img src="media/producthunt.svg" alt="Find us on Product Hunt" width="200" height="54"></a></p>
+    <p class="ph-badge"><a href="https://www.producthunt.com/products/pilothouse" title="Pilothouse on Product Hunt"><img src="media/producthunt.svg" alt="Find us on Product Hunt" width="200" height="54"></a> <a href="https://apps.apple.com/app/id6835669130" title="Pilothouse for iPhone on the App Store"><img src="media/appstore.svg" alt="Download on the App Store" width="162" height="54"></a></p>
     <p class="meta">Free &amp; open source (MIT) · No account, collects nothing · macOS 12+ (Apple Silicon, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>; signed &amp; notarized) · Windows x64 (<a href="support.html#windows" style="color: inherit">SmartScreen asks once</a>) · Linux x64 (<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" style="color: inherit">AppImage</a>, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-amd64-linux.deb" style="color: inherit">.deb</a>) · Web app in any browser, nothing to install</p>
 
     <video class="window shot" src="media/hero.mp4" poster="media/hero-poster.jpg" width="1280" height="884" autoplay muted loop playsinline aria-label="55-second walkthrough of the real app: four agents side by side, the Inbox answers their approvals, a hand-off to another agent, and pairing a phone"></video>
