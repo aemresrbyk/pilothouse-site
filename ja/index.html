@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilothouse：すべてのコーディングエージェントをひとつのウィンドウに</title>
+<meta name="description" content="すべてのコーディングエージェントをひとつのウィンドウに。承認はスマホから。Claude Code、Codex、Antigravity、opencode を並べて動かし、承認はひとつの受信箱に集まります。無料、オープンソース、アカウント不要。">
+<meta property="og:title" content="Pilothouse">
+<meta property="og:description" content="すべてのコーディングエージェントをひとつのウィンドウに。承認はスマホから。Claude Code、Codex、Antigravity、opencode を並べて動かし、承認はひとつの受信箱に集まります。無料、オープンソース、アカウント不要。">
+<meta property="og:image" content="https://usepilothouse.com/og.png">
+<meta property="og:url" content="https://usepilothouse.com/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pilothouse">
+<link rel="canonical" href="https://usepilothouse.com/ja/">
+<link rel="alternate" hreflang="en" href="https://usepilothouse.com/">
+<link rel="alternate" hreflang="tr" href="https://usepilothouse.com/tr/">
+<link rel="alternate" hreflang="es" href="https://usepilothouse.com/es/">
+<link rel="alternate" hreflang="ja" href="https://usepilothouse.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://usepilothouse.com/">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root {
+    --bg: #0B0D10; --bg2: #0F1215; --card: #111418; --line: #1F252C;
+    --ink: #E8EDF0; --ink2: #A7B0B8; --muted: #5F6973;
+    --accent: #C8FF2E; --on-accent: #0B0D10; --green: #4CC38A; --amber: #F2B441;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links { display: flex; gap: 22px; font-size: 14px; color: var(--ink2); }
+  nav .links a { text-decoration: none; }
+  nav .links a:hover { color: var(--ink); }
+
+  .hero { padding: 88px 0 40px; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding: 4px 12px; border-radius: 999px; margin-bottom: 22px; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 700; }
+  h1 span { color: var(--accent); }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--ink2); max-width: 640px; margin: 0 auto 32px; }
+  .cta { display: grid; gap: 12px; max-width: 960px; margin: 0 auto; }
+  .cta-row { display: grid; gap: 12px; }
+  .cta-row.four { grid-template-columns: repeat(4, 1fr); }
+  .cta-row.three { grid-template-columns: repeat(3, 1fr); }
+  .cta .btn { justify-content: center; min-height: 48px; white-space: nowrap; }
+  @media (max-width: 860px) { .cta-row.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cta-row.three { grid-template-columns: 1fr; } }
+  .ph-badge { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+  .ph-badge img { display: block; }
+  @media (max-width: 560px) { .ph-badge img { height: 44px; width: auto; } }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
+  .btn.primary { background: var(--accent); border: 0; color: var(--on-accent); }
+  .cta .btn { padding-left: 12px; padding-right: 12px; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.web { border-color: var(--accent); color: var(--accent); background: transparent; }
+  .btn.web.primary { background: var(--accent); color: var(--on-accent); }
+  .meta { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+  /* App illustration */
+  .window.shot { display: block; width: 100%; height: auto; padding: 0; }
+  .window { margin: 56px auto 0; max-width: 920px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); box-shadow: 0 40px 120px -40px rgba(200,255,46,.14), 0 20px 60px rgba(0,0,0,.5); overflow: hidden; text-align: left; }
+  .titlebar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .lights i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #3A3F4E; }
+  .tabs { display: flex; gap: 4px; margin-left: 10px; overflow: hidden; }
+  .tab { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 6px 12px; border-radius: 8px; color: var(--ink2); white-space: nowrap; }
+  .tab.on { background: var(--card); color: var(--ink); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .dot.work { background: var(--accent); animation: pulse 1.4s ease-in-out infinite; }
+  .dot.wait { background: var(--amber); }
+  .dot.done { background: var(--green); }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .term { padding: 18px 20px 22px; font-size: 13px; line-height: 1.75; color: #C9CEDA; min-height: 230px; }
+  .term .p { color: var(--accent); }
+  .term .g { color: var(--green); }
+  .term .y { color: var(--amber); }
+  .term .m { color: var(--muted); }
+  .caret { display: inline-block; width: 8px; height: 15px; background: var(--ink2); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .dot { display: inline-block; }
+
+  section { padding: 80px 0; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.02em; margin: 0 0 12px; }
+  .sub { color: var(--ink2); margin: 0 0 40px; max-width: 620px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 12px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink2); font-size: 14.5px; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pill { font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); }
+
+  .install { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; }
+  .cmd { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px; border-radius: 10px; }
+  .cmd + .cmd { border-top: 1px solid var(--line); }
+  .cmd code { flex: 1; font-size: 13.5px; overflow-x: auto; white-space: nowrap; color: var(--ink); }
+  .cmd code::before { content: "$ "; color: var(--muted); }
+  .copy { font: 500 12px Inter, sans-serif; color: var(--ink2); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .copy:hover { color: var(--ink); }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* Phone mock */
+  .phone { width: 280px; margin: 0 auto; border: 1px solid var(--line); border-radius: 38px; background: #050608; padding: 14px; box-shadow: 0 40px 120px -40px rgba(200,255,46,.18); }
+  .screen { border-radius: 26px; background: var(--bg); padding: 18px 14px; min-height: 470px; font-size: 13px; }
+  .screen h4 { margin: 4px 0 14px; font-size: 18px; text-align: center; }
+  .screen .lbl { color: var(--muted); font-size: 11.5px; margin: 12px 4px 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
+  .row b { font-weight: 600; }
+  .row .ag { color: var(--accent); font-size: 11px; font-weight: 600; }
+  .row .tx { color: var(--ink2); font-size: 11.5px; margin-top: 2px; }
+  .row .st { font-size: 11px; margin-left: 6px; }
+  .choice { display: block; border-radius: 9px; padding: 8px 10px; margin-top: 6px; font-size: 12px; background: #1a2030; }
+  .choice.yes { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .bar { height: 5px; border-radius: 3px; background: #1a2030; margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .checks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .checks li { padding-left: 26px; position: relative; color: var(--ink2); }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .checks b { color: var(--ink); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--ink2); text-decoration: none; margin-left: 18px; }
+  footer a:hover { color: var(--ink); }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 700; font-size: 14px; }
+  .also { margin: 44px 0 0; font-size: 20px; }
+  .checks.two { grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  @media (max-width: 700px) { .steps, .checks.two { grid-template-columns: 1fr; } }
+  .lang { position: relative; }
+  .lang summary { cursor: pointer; list-style: none; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang div { position: absolute; right: 0; top: 30px; display: grid; gap: 10px; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; white-space: nowrap; }
+  :lang(ja) h1, :lang(ja) h2 { letter-spacing: 0; line-height: 1.3; word-break: auto-phrase; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 12px 0 0; color: var(--ink2); max-width: 760px; }
+  .faq a { color: var(--accent); }
+  .soon { display: none; }
+  body.unreleased .released { display: none; }
+  body.unreleased .soon { display: inline-flex; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr; }
+    nav .links a.hide-sm { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 56px; }
+    .tab:nth-child(n+3) { display: none; }
+    footer a { margin: 0 18px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot.work, .caret { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<script>
+  // Flip to true when the repo is public and the first release is downloadable.
+  const RELEASED = true;
+  if (!RELEASED) document.body.classList.add('unreleased');
+</script>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="/logo.svg" alt="">Pilothouse</a>
+    <div class="links">
+      <a href="#features" class="hide-sm">機能</a>
+      <a href="#phone" class="hide-sm">スマホ</a>
+      <a href="#voice" class="hide-sm">音声</a>
+      <a href="#privacy" class="hide-sm">プライバシー</a>
+      <a href="#faq" class="hide-sm">よくある質問</a>
+      <a href="#install">インストール</a>
+      <a href="/app/" title="このブラウザから Pilothouse を使う（パソコンと一度ペアリングするだけ）">Web アプリ</a>
+      <a href="https://github.com/aemresrbyk/pilothouse" class="released" title="GitHub でスターを付ける">★ GitHub</a>
+      <details class="lang"><summary aria-label="言語">JA ▾</summary><div><a href="/" lang="en" hreflang="en">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Claude Code、Codex、Antigravity、opencode に対応</div>
+    <h1>ひとつのウィンドウに<br><span>すべてのエージェントを</span></h1>
+    <p class="lede">Pilothouse は、エージェントのプロジェクトをタブにまとめ、確認事項をひとつの受信箱に集めます。プランの上限に達したら別のエージェントに引き継ぎ、スマホやどのブラウザからでも返事ができます。</p>
+    <div class="cta">
+      <div class="cta-row four">
+        <a class="btn primary released" data-os="mac" data-label="Mac 版をダウンロード" href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-arm64-mac.dmg" title="Apple Silicon 用。Intel Mac の方は下のリンクから。">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.2-2.1-3.9-2.1-1.7-.2-3.2 1-4.1 1-.8 0-2.1-1-3.5-.9-1.8 0-3.5 1.1-4.4 2.7-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-3-4.4zM13.7 4.5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
+          <span>Mac 版をダウンロード</span>
+        </a>
+        <a class="btn released" data-os="win" data-label="Windows 版をダウンロード" href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-Setup-x64.exe" title="コード署名はまだありません。Windows の警告が出たら「詳細情報」→「実行」を選んでください（サポート参照）">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+          <span>Windows</span>
+        </a>
+        <a class="btn released" data-os="linux" data-label="Linux 版をダウンロード" href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" title="x64 用 AppImage（.deb は下のリンクから）">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="tux"><rect width="24" height="24" fill="#fff"/><ellipse cx="12" cy="15.2" rx="3.4" ry="4.6" fill="#000"/><circle cx="10.4" cy="6.2" r="1.05" fill="#000"/><circle cx="13.6" cy="6.2" r="1.05" fill="#000"/><path d="M10.7 8.1h2.6L12 9.6z" fill="#000"/></mask></defs><g fill="currentColor"><g mask="url(#tux)"><ellipse cx="12" cy="6.8" rx="4" ry="4.6"/><path d="M8 9.2C5.2 12.6 4.8 16.8 6.6 19.6h10.8c1.8-2.8 1.4-7-1.4-10.4z"/></g><ellipse cx="8.4" cy="20.6" rx="2.9" ry="1.3"/><ellipse cx="15.6" cy="20.6" rx="2.9" ry="1.3"/></g></svg>
+          <span>Linux</span>
+        </a>
+        <a class="btn" data-os="ios" href="https://apps.apple.com/app/id6835669130" title="App Store の iPhone 版 Pilothouse：スマホからエージェントを承認">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5L6.2 16.2M10.5 3.5l1.6 2.8M14 9.6l4.8 8.3M3.5 16.2h9.5M16.5 16.2h4M4.6 19.2L3.8 20.6"/></svg>
+          <span>App Store</span>
+        </a>
+      </div>
+      <div class="cta-row three">
+        <a class="btn" href="#install">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          <span>Homebrew とスクリプト</span>
+        </a>
+        <a class="btn web" data-os="web" href="/app/" title="このブラウザからエージェントに返事：Pilothouse の QR コードで一度ペアリング">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          <span>Web アプリを開く</span>
+        </a>
+        <a class="btn" href="https://github.com/aemresrbyk/pilothouse" title="無料のオープンソースです。スターは、ほかの開発者が見つける助けになります。">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <span>GitHub でスターを付ける</span>
+        </a>
+      </div>
+    </div>
+    <script>
+      // Put the visitor's own platform first as the primary button; the rest stay as plain buttons.
+      (() => {
+        const ua = navigator.userAgent, p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        const os = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(p) && navigator.maxTouchPoints > 1) ? 'ios'
+          : /Android/.test(ua) ? 'web' : /Win/.test(p) ? 'win' : /Linux|X11|CrOS/.test(p) ? 'linux' : /Mac/.test(p) ? 'mac' : null;
+        const mine = os && document.querySelector('.hero .cta [data-os="' + os + '"]');
+        if (!mine || os === 'mac') return;
+        const mac = document.querySelector('.hero .cta [data-os="mac"]');
+        mac.classList.remove('primary');
+        mac.querySelector('span').textContent = 'Mac';
+        mine.classList.add('primary');
+        if (mine.dataset.label) mine.querySelector('span').textContent = mine.dataset.label;
+        mine.parentNode.prepend(mine);
+      })();
+    </script>
+    <p class="ph-badge"><a href="https://www.producthunt.com/products/pilothouse" title="Product Hunt の Pilothouse"><img src="/media/producthunt.svg" alt="Product Hunt で見る" width="200" height="54"></a> <a href="https://apps.apple.com/app/id6835669130" title="App Store の iPhone 版 Pilothouse"><img src="/media/appstore.svg" alt="App Store からダウンロード" width="162" height="54"></a></p>
+    <p class="meta">無料・オープンソース（MIT） · アカウント不要、データ収集なし · macOS 12 以降（Apple Silicon、<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>、署名・公証済み） · Windows x64（<a href="/support.html#windows" style="color: inherit">SmartScreen の確認が一度出ます</a>） · Linux x64（<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" style="color: inherit">AppImage</a>、<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-amd64-linux.deb" style="color: inherit">.deb</a>） · Web アプリはどのブラウザでも、インストール不要</p>
+
+    <video class="window shot" src="/media/hero.mp4" poster="/media/hero-poster.jpg" width="1280" height="884" autoplay muted loop playsinline aria-label="実際のアプリの 55 秒ツアー：4 つのエージェントを並べ、受信箱で承認に答え、別のエージェントに引き継ぎ、スマホをペアリング"></video>
+    <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.currentScript.previousElementSibling; v.removeAttribute('autoplay'); v.pause(); v.controls = true; }</script>
+
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>複数のエージェントと過ごす一日</h2>
+    <p class="sub">多くのツールは対応エージェントがひとつだけか、専用サーバーを信頼する必要があります。Pilothouse は、いま使っているエージェントをそのままのログインで並べて動かします。</p>
+    <ol class="steps">
+      <li class="card"><h3>並べて始める</h3><p>プロジェクトごとに本物のターミナルタブが開き、選んだエージェント、モデル、推論レベルで始まります。グリッド表示もできます。worktree タブなら、2 つ目のエージェントに専用の git ブランチを渡せます。</p></li>
+      <li class="card"><h3>ひとつの受信箱で答える</h3><p>全プロジェクトの確認事項が、エージェント自身の選択肢のボタンで並びます（1〜9 キーでも可）。あなたを待っているものが一番上です。</p></li>
+      <li class="card"><h3>上限に達しても続ける</h3><p>別のエージェントが、直前の会話、変更されたファイル、プロジェクトのメモリを引き継いで続けます。上限がリセットされたら同じエージェントに自動で再開させることもできます。</p></li>
+      <li class="card"><h3>席を離れる</h3><p>ライブターミナル、承認、変更内容を iPhone やどのブラウザでも確認できます。通信はエンドツーエンドで暗号化されます。</p></li>
+    </ol>
+    <h3 class="also">ほかにも</h3>
+    <ul class="checks two">
+      <li><b>ディベート。</b>エージェント同士が読み取り専用で交互に議論し、計画がまとまるまで続けます。</li>
+      <li><b>タスクキュー。</b>タスクを並べておけば、終わりしだい次が始まります。</li>
+      <li><b>履歴。</b>Claude Code と Codex の会話をひとつのリストで検索。再開も、別のエージェントへの引き継ぎもできます。</li>
+      <li><b>最新モデル。</b>新しいセッションは、お使いのモデルの最新版で開きます。アカウントで使えるほかのモデルも選べます。</li>
+      <li><b>すぐに始められる。</b>初回起動時に、エージェントと作業していたプロジェクトを自動で見つけます。</li>
+      <li><b>サーバーモード。</b>Linux マシンや VPS でエージェントを動かし、同じように返事ができます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="phone">
+  <div class="wrap split">
+    <div>
+      <h2>エージェントを、<br>どこからでも。</h2>
+      <p class="sub" style="margin-bottom: 0"><a href="https://apps.apple.com/app/id6835669130" style="color: var(--accent)">iPhone アプリ</a>、またはどのブラウザでも <a href="/app/" style="color: var(--accent)">usepilothouse.com/app</a> から使えます。QR コードを一度読み取るだけで、アカウントも VPN の設定も不要です。（Tailscale をお使いなら、それでも接続できます。）</p>
+      <ul class="checks">
+        <li><b>ライブターミナル</b>はデスクトップと同じ表示。エージェントに必要なキー（Esc、矢印、Tab、Ctrl+C）も使えます。</li>
+        <li><b>安全に承認。</b>危険なコマンド（rm -rf、force-push、deploy、sudo）は 2 回のタップ、iPhone では Face ID も必要です。その間に内容が変わった確認へのタップは拒否されます。</li>
+        <li><b>プランの上限に達したら？</b>別のエージェントで、またはリセット後に続行。Web アプリでは今すぐ、iPhone アプリでは次のアップデートで使えます。</li>
+        <li><b>状況を把握。</b>未コミットの変更、ToDo、Claude Code と Codex の上限の使用量を確認できます。</li>
+        <li><b>入力の代わりに話す。</b>音声認識は iPhone で行います。ホーム画面とロック画面の<b>ウィジェット</b>もあります。</li>
+        <li><b>閲覧専用リンク</b>で、操作はさせずに見てもらえます。</li>
+      </ul>
+      <a class="btn primary" href="https://apps.apple.com/app/id6835669130" style="margin-top: 18px; display: inline-flex">iPhone アプリを入手</a>
+      <a class="btn web" href="/app/" style="margin-top: 18px; display: inline-flex">Web アプリを開く</a>
+    </div>
+    <div class="phone" role="img" aria-label="Pilothouse の iPhone アプリ：承認待ちのエージェント、ほかのエージェント、プランの使用量">
+      <div class="screen">
+        <h4>Pilothouse</h4>
+        <div class="lbl">あなた待ち</div>
+        <div class="row">
+          <b>web-app</b><span class="st" style="color: var(--amber)">あなた待ち</span>
+          <div class="ag">Codex</div>
+          <div class="tx mono">Bash(npm test) · Do you want to proceed?</div>
+          <span class="choice yes">1. はい</span>
+          <span class="choice">2. いいえ、指示を伝える</span>
+        </div>
+        <div class="lbl">エージェント</div>
+        <div class="row"><b>api-server</b><span class="st" style="color: var(--accent)">作業中</span><div class="ag">Claude Code</div></div>
+        <div class="row"><b>docs</b><span class="st" style="color: var(--muted)">待機中</span><div class="ag">Antigravity</div></div>
+        <div class="lbl">使用量</div>
+        <div class="row">
+          <b>Claude Code</b>
+          <div class="tx">29% 使用 · 5 時間</div><div class="bar"><i style="width: 29%"></i></div>
+          <div class="tx">6% 使用 · 週</div><div class="bar"><i style="width: 6%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" style="background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="wrap split">
+    <div>
+      <h2>エージェントと話す。<br>何もパソコンの外に出ません。</h2>
+      <p class="sub" style="margin-bottom: 0">どこでも ⌘⇧Space（Windows と Linux は Ctrl+Shift+Space）を押すか、「Hey Pilothouse」と言って話してください。Whisper large-v3-turbo がパソコン上で文字にし、アクティブなタブに入力します。会話モードは返答を読み上げ、聞き取りに自信のない言葉を確認し、声で承認できます。ブレインストームモード（電球）ではアイデアをエージェントと話し合い、計画を SPEC.md に書いてもらえます。</p>
+      <div class="pill-list">
+        <span class="pill">端末上の Whisper</span>
+        <span class="pill">自分で決める起動ワード</span>
+        <span class="pill">約 100 言語</span>
+        <span class="pill">「stop」と言えば取り消し</span>
+        <span class="pill">Brainstorm → SPEC.md</span>
+      </div>
+    </div>
+    <div class="card mono" style="font-size: 13.5px; line-height: 1.9">
+      <div class="m" style="color: var(--muted)">🎙 「Hey Pilothouse、テストを実行して、失敗したものを直して。」</div>
+      <div style="color: var(--amber)">● web-app が <code>npm test</code> を実行しようとしています。許可しますか？</div>
+      <div style="color: var(--muted)">🎙 「はい。」</div>
+      <div style="color: var(--green)">✓ 失敗していた 2 件のテストを直しました。要約を読みますか？</div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>無料。オープンソース。収集するデータはゼロ。</h2>
+    <p class="sub">サブスクリプションも、アカウントも、アクセス解析も、テレメトリもありません。コード、プロンプト、ターミナル出力は、パソコンとペアリングした端末にだけ残ります。エージェントはいつもどおり各提供元と通信し、Pilothouse が間に入ったりログイン情報に触れたりすることはありません。</p>
+    <div class="grid">
+      <div class="card"><h3>お使いのパソコンで</h3><p>音声はローカルで文字にします。使用量は、エージェントがもともと保存しているファイルから読み取ります。</p></div>
+      <div class="card"><h3>端末のあいだで</h3><p>パソコンとペアリングした端末だけが持つ鍵で、エンドツーエンドに暗号化します。中継サーバーは封をしたメッセージを渡すだけで、何も保存しません。端末ごとに鍵があり、いつでも削除できます。</p></div>
+      <div class="card"><h3>コードを読む</h3><p>MIT ライセンスで、すべてのコードを GitHub に公開しています。<a href="/privacy.html" style="color: var(--accent)">プライバシーポリシー（英語）</a>。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>質問</h2>
+    <details><summary>コードがパソコンの外に出ることはありますか？</summary><p>いいえ。コード、プロンプト、ターミナル出力は、パソコンとペアリングした端末にだけ残ります。スマホや Web アプリを使うときも、すべてのメッセージがエンドツーエンドで暗号化されるため、中継サーバーは読めないメッセージを渡すだけです。詳しくは<a href="/security.html">セキュリティページ（英語）</a>をご覧ください。</p></details>
+    <details><summary>API キーや新しいアカウントは必要ですか？</summary><p>いいえ。いま使っているエージェントを、そのままのログインとプランで動かします。Pilothouse のアカウントはなく、エージェントの認証情報を読み取ることもありません。</p></details>
+    <details><summary>どのエージェントに対応していますか？</summary><p>Claude Code、Codex、Antigravity、opencode です。各タブが、選んだモデルとオプションで、そのうちのひとつを本物のターミナルで動かします。Google が Antigravity に置き換えた Gemini CLI も、有料の API キーか企業ライセンスで導入済みなら引き続き使えます。</p></details>
+    <details><summary>他人が私のパソコンでコマンドを承認できますか？</summary><p>できるのは、一度だけ使える QR コードでペアリングし、セキュリティコードを確認したうえでパソコン側で許可した端末だけです。rm -rf や force-push などの危険なコマンドは 2 回のタップ（iPhone では Face ID も）が必要で、端末はいつでも削除できます。</p></details>
+    <details><summary>エージェントの動作は変わりますか？</summary><p>いいえ。自分で起動するのと同じように、本物の CLI を本物のターミナルで起動します。確認なしで動かすオプションは最初はオフで、オンにすると赤く表示されます。</p></details>
+    <details><summary>スマホは必要ですか？</summary><p>いいえ。デスクトップアプリだけで使えます。リモート操作は、設定でオンにするまでオフのままです。</p></details>
+    <details><summary>本当に無料ですか？裏はありませんか？</summary><p>無料で、MIT ライセンスです。自分の仕事のために作ったもので、運営費はかからず、有料プランも広告もデータ収集もありません。エージェントの提供元への支払いは、これまでどおりです。</p></details>
+    <details><summary>Windows で警告が出るのはなぜですか？</summary><p>Windows 版にはまだコード署名がないため、SmartScreen の確認が一度出ます。「詳細情報」、続いて「実行」をクリックしてください（<a href="/support.html#windows">詳しくはこちら、英語</a>）。macOS アプリは Apple の署名と公証を受けています。</p></details>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>インストール</h2>
+    <p class="sub">macOS 版は Apple の署名と公証を受けています。どの版も自動で更新されます。</p>
+    <div class="install">
+      <div class="cmd"><code>brew install --cask aemresrbyk/tap/pilothouse</code><button class="copy" data-copy>コピー</button></div>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/aemresrbyk/pilothouse/main/install.sh | bash</code><button class="copy" data-copy>コピー</button></div>
+    </div>
+    <p class="note">Homebrew は macOS 用です。スクリプトは macOS と Linux で動きます（AppImage をインストール）。Windows では <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-Setup-x64.exe">Pilothouse-Setup-x64.exe</a> をダウンロードしてください。まだコード署名がないため、SmartScreen の確認が一度出ます（「詳細情報」→「実行」）。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ali Emre Sarıbıyık · MIT ライセンス<br><small>Anthropic、OpenAI、Google、opencode の開発元とは関係ありません。Claude Code、Codex、Gemini CLI、Antigravity、opencode は各所有者の商標です。</small></span>
+    <span>
+      <a href="https://github.com/aemresrbyk/pilothouse" class="released">GitHub</a>
+      <a href="https://www.producthunt.com/@aemresrbyk">Product Hunt</a>
+      <a href="/privacy.html">プライバシー</a>
+      <a href="/security.html">セキュリティ</a>
+      <a href="/support.html">サポート</a>
+      <a href="mailto:aemresrbyk@gmail.com">連絡先: aemresrbyk@gmail.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const text = b.previousElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'コピーしました'; }
+      catch { b.textContent = '選択してコピー'; }
+      setTimeout(() => (b.textContent = 'コピー'), 1600);
+    });
+  });
+</script>
+</body>
+</html>
