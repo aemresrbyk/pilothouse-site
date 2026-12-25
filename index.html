@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilothouse — one window for every coding agent</title>
-<meta name="description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Gemini CLI, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
+<meta name="description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
 <meta property="og:title" content="Pilothouse">
-<meta property="og:description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Gemini CLI, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
+<meta property="og:description" content="One window for every coding agent, approve from your phone. Run Claude Code, Codex, Antigravity and opencode side by side, with every approval in one inbox. Free, open source, no account.">
 <meta property="og:image" content="https://usepilothouse.com/og.png">
 <meta property="og:url" content="https://usepilothouse.com/">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pilothouse">
 <link rel="canonical" href="https://usepilothouse.com/">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="alternate" hreflang="en" href="https://usepilothouse.com/">
+<link rel="alternate" hreflang="tr" href="https://usepilothouse.com/tr/">
+<link rel="alternate" hreflang="es" href="https://usepilothouse.com/es/">
+<link rel="alternate" hreflang="ja" href="https://usepilothouse.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://usepilothouse.com/">
+<link rel="apple-touch-icon" href="/icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
@@ -55,6 +61,7 @@
   @media (max-width: 560px) { .ph-badge img { height: 44px; width: auto; } }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
   .btn.primary { background: var(--accent); border: 0; color: var(--on-accent); }
+  .cta .btn { padding-left: 12px; padding-right: 12px; }
   .btn:hover { filter: brightness(1.08); }
   .btn.web { border-color: var(--accent); color: var(--accent); background: transparent; }
   .btn.web.primary { background: var(--accent); color: var(--on-accent); }
@@ -91,9 +98,6 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
   .card h3 { margin: 12px 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--ink2); font-size: 14.5px; }
-  .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-  .ico svg { width: 20px; height: 20px; }
-
   .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
   .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .pill { font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); }
@@ -131,19 +135,17 @@
   footer a { color: var(--ink2); text-decoration: none; margin-left: 18px; }
   footer a:hover { color: var(--ink); }
 
-  .compare { margin-top: 40px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-  .compare table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
-  .compare th, .compare td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--line); }
-  .compare tr:last-child td { border-bottom: 0; }
-  .compare th { font-size: 13px; font-weight: 600; color: var(--ink2); }
-  .compare th.us { color: var(--accent); }
-  .compare td:first-child, .compare th:first-child { text-align: left; color: var(--ink); }
-  .compare td.us { background: color-mix(in srgb, var(--accent) 6%, transparent); }
-  .compare .y { color: var(--accent); font-weight: 700; font-size: 18px; }
-  .compare .n { color: var(--muted); font-size: 18px; }
-  .compare .m { color: var(--ink2); font-size: 13px; }
-  .demo { padding-top: 0; }
-  .demo video { display: block; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 700; font-size: 14px; }
+  .also { margin: 44px 0 0; font-size: 20px; }
+  .checks.two { grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  @media (max-width: 700px) { .steps, .checks.two { grid-template-columns: 1fr; } }
+  .lang { position: relative; }
+  .lang summary { cursor: pointer; list-style: none; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang div { position: absolute; right: 0; top: 30px; display: grid; gap: 10px; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; white-space: nowrap; }
+  :lang(ja) h1, :lang(ja) h2 { letter-spacing: 0; line-height: 1.3; word-break: auto-phrase; }
   .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
   .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   .faq summary::-webkit-details-marker { display: none; }
@@ -181,24 +183,24 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#"><img src="logo.svg" alt="">Pilothouse</a>
+    <a class="brand" href="#"><img src="/logo.svg" alt="">Pilothouse</a>
     <div class="links">
-      <a href="#why" class="hide-sm">Why</a>
       <a href="#features" class="hide-sm">Features</a>
       <a href="#phone" class="hide-sm">Phone</a>
       <a href="#voice" class="hide-sm">Voice</a>
       <a href="#privacy" class="hide-sm">Privacy</a>
       <a href="#faq" class="hide-sm">FAQ</a>
       <a href="#install">Install</a>
-      <a href="app/" title="Use Pilothouse from this browser (pair once with your computer)">Web app</a>
+      <a href="/app/" title="Use Pilothouse from this browser (pair once with your computer)">Web app</a>
       <a href="https://github.com/aemresrbyk/pilothouse" class="released" title="Star on GitHub">★ GitHub</a>
+      <details class="lang"><summary aria-label="Language">EN ▾</summary><div><a href="/" lang="en" hreflang="en">English</a><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a></div></details>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">For Claude Code, Codex, Antigravity, Gemini CLI &amp; opencode</div>
+    <div class="eyebrow">For Claude Code, Codex, Antigravity &amp; opencode</div>
     <h1>One window for<br><span>every coding agent</span></h1>
     <p class="lede">Pilothouse keeps all your agent projects in tabs, puts everything they ask you in one Inbox, hands the work to another agent when one runs out of its plan, and lets you answer them from your phone or any browser.</p>
     <div class="cta">
@@ -225,7 +227,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
           <span>Homebrew &amp; script</span>
         </a>
-        <a class="btn web" data-os="web" href="app/" title="Answer your agents from this browser: pair once with the QR code in Pilothouse">
+        <a class="btn web" data-os="web" href="/app/" title="Answer your agents from this browser: pair once with the QR code in Pilothouse">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
           <span>Open the web app</span>
         </a>
@@ -251,86 +253,34 @@
         mine.parentNode.prepend(mine);
       })();
     </script>
-    <p class="ph-badge"><a href="https://www.producthunt.com/products/pilothouse" title="Pilothouse on Product Hunt"><img src="media/producthunt.svg" alt="Find us on Product Hunt" width="200" height="54"></a> <a href="https://apps.apple.com/app/id6835669130" title="Pilothouse for iPhone on the App Store"><img src="media/appstore.svg" alt="Download on the App Store" width="162" height="54"></a></p>
-    <p class="meta">Free &amp; open source (MIT) · No account, collects nothing · macOS 12+ (Apple Silicon, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>; signed &amp; notarized) · Windows x64 (<a href="support.html#windows" style="color: inherit">SmartScreen asks once</a>) · Linux x64 (<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" style="color: inherit">AppImage</a>, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-amd64-linux.deb" style="color: inherit">.deb</a>) · Web app in any browser, nothing to install</p>
+    <p class="ph-badge"><a href="https://www.producthunt.com/products/pilothouse" title="Pilothouse on Product Hunt"><img src="/media/producthunt.svg" alt="Find us on Product Hunt" width="200" height="54"></a> <a href="https://apps.apple.com/app/id6835669130" title="Pilothouse for iPhone on the App Store"><img src="/media/appstore.svg" alt="Download on the App Store" width="162" height="54"></a></p>
+    <p class="meta">Free &amp; open source (MIT) · No account, collects nothing · macOS 12+ (Apple Silicon, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x64-mac.dmg" style="color: inherit">Intel</a>; signed &amp; notarized) · Windows x64 (<a href="/support.html#windows" style="color: inherit">SmartScreen asks once</a>) · Linux x64 (<a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-x86_64-linux.AppImage" style="color: inherit">AppImage</a>, <a href="https://github.com/aemresrbyk/pilothouse/releases/latest/download/Pilothouse-amd64-linux.deb" style="color: inherit">.deb</a>) · Web app in any browser, nothing to install</p>
 
-    <video class="window shot" src="media/hero.mp4" poster="media/hero-poster.jpg" width="1280" height="884" autoplay muted loop playsinline aria-label="55-second walkthrough of the real app: four agents side by side, the Inbox answers their approvals, a hand-off to another agent, and pairing a phone"></video>
+    <video class="window shot" src="/media/hero.mp4" poster="/media/hero-poster.jpg" width="1280" height="884" autoplay muted loop playsinline aria-label="55-second walkthrough of the real app: four agents side by side, the Inbox answers their approvals, a hand-off to another agent, and pairing a phone"></video>
     <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.currentScript.previousElementSibling; v.removeAttribute('autoplay'); v.pause(); v.controls = true; }</script>
 
   </div>
 </header>
 
-<section class="demo" aria-label="Demo video">
-  <div class="wrap">
-    <video controls playsinline preload="none" poster="media/demo-poster.jpg" aria-label="50-second demo of Pilothouse">
-      <source src="media/demo.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <h2>What you won’t find elsewhere</h2>
-    <p class="sub">Most tools pick one agent, or make you trust their server. Pilothouse is built for running several agents at once, from anywhere, without giving anything away.</p>
-    <div class="grid">
-      <div class="card"><h3>Every agent, one Inbox</h3><p>Claude Code, Codex, Gemini CLI, Antigravity and opencode side by side, across all your projects, computers and servers. Whoever needs you is on top.</p></div>
-      <div class="card"><h3>Agents that work together</h3><p>Out of plan usage? Another agent continues with the conversation, changed files and memory. Or let two agents debate a question in turns until they agree on a plan.</p></div>
-      <div class="card"><h3>Approvals you can trust</h3><p>Risky commands take two taps (and Face ID); a tap on a prompt that changed meanwhile is refused; every action is in an audit log on your computer.</p></div>
-      <div class="card"><h3>From any browser, no account</h3><p>Scan one QR code and use <a href="app/" style="color: var(--accent)">usepilothouse.com/app</a> or the <a href="https://apps.apple.com/app/id6835669130" style="color: var(--accent)">iPhone app</a>: the live terminal, approvals, diffs. End-to-end encrypted; the relay can’t read a thing.</p></div>
-      <div class="card"><h3>Brainstorm out loud</h3><p>Talk an idea through with your agent by voice, on-device. When you agree, it writes the plan to SPEC.md, and a queue runs the tasks one by one or in parallel worktrees.</p></div>
-      <div class="card"><h3>Yours, all the way</h3><p>Free and MIT licensed. Your agents keep their own logins; Pilothouse never touches tokens or sits between you and your provider. View-only links, server mode, no telemetry.</p></div>
-    </div>
-    <div class="compare">
-      <table>
-        <thead><tr><th></th><th class="us">Pilothouse</th><th>An agent CLI on its own</th><th>A single-agent app</th></tr></thead>
-        <tbody>
-          <tr><td>Several agents side by side in one window</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-          <tr><td>One Inbox for every approval, across agents and projects</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-          <tr><td>Answer from your phone or any browser</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="m">Its own agent only</span></td></tr>
-          <tr><td>Hand the work to another agent when one hits its limit</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-          <tr><td>Two agents debate a plan</td><td class="us"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="No">✕</span></td><td><span class="n" aria-label="No">✕</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section id="features">
   <div class="wrap">
-    <h2>Built for running agents side by side</h2>
-    <p class="sub">Every project gets a real terminal tab that starts your agent with the flags, model and effort you choose. Stop losing track of which one is waiting.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4"/></svg></div>
-        <h3>Tabbed, real terminals</h3>
-        <p>One login shell per tab, side by side in a grid if you like. Line tasks up in a queue: the next one goes in when the agent finishes. A worktree tab gives a second agent its own git branch.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/></svg></div>
-        <h3>Any agent, your own models</h3>
-        <p>Claude Code, Codex, Antigravity, Gemini CLI or opencode per project. Pick the model and effort level from what your own account offers.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z"/></svg></div>
-        <h3>One Inbox</h3>
-        <p>Everything your agents ask, with their own options as buttons (or press 1–9). Failed commands are listed apart, and you see each tab’s CPU and memory.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></div>
-        <h3>Hand-off between agents</h3>
-        <p>Close to your plan’s limit, or already there? Continue with another agent. It starts with the last conversation, the changed files and the project memory. Or let the same agent resume by itself when the limit resets.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-        <h3>History across agents</h3>
-        <p>Claude Code and Codex conversations in one searchable list. Resume one, or hand that exact conversation to another agent.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
-        <h3>Finds everything itself</h3>
-        <p>On first launch it finds your agent CLIs and the projects they worked in. You pick the projects and the agent for each.</p>
-      </div>
-    </div>
+    <h2>A day with several agents</h2>
+    <p class="sub">Most tools pick one agent, or make you trust their server. Pilothouse runs the agents you already use, with their own logins, side by side.</p>
+    <ol class="steps">
+      <li class="card"><h3>Start them side by side</h3><p>Every project gets a real terminal tab with the agent, model and effort you choose. Put them in a grid. A worktree tab gives a second agent its own git branch.</p></li>
+      <li class="card"><h3>Answer them from one Inbox</h3><p>Everything they ask, across all projects, with their own options as buttons (or press 1–9). Whoever needs you is on top.</p></li>
+      <li class="card"><h3>Keep going when a plan runs out</h3><p>Another agent continues with the last conversation, the changed files and the project memory. Or let the same agent resume by itself when the limit resets.</p></li>
+      <li class="card"><h3>Leave your desk</h3><p>The live terminal, the approvals and the changes come along on your iPhone or in any browser, end-to-end encrypted.</p></li>
+    </ol>
+    <h3 class="also">Also inside</h3>
+    <ul class="checks two">
+      <li><b>Debate.</b> Agents discuss a question in turns, read-only, until they agree on a plan.</li>
+      <li><b>Task queue.</b> Line tasks up; the next one goes in when the agent finishes.</li>
+      <li><b>History.</b> Claude Code and Codex conversations in one searchable list. Resume one, or hand it to another agent.</li>
+      <li><b>Newest models.</b> New sessions open on the newest version of your model, or pick any your account offers.</li>
+      <li><b>Quick start.</b> On first launch it finds your agent CLIs and the projects they worked in.</li>
+      <li><b>Server mode.</b> Run agents on a Linux box or VPS and answer them the same way.</li>
+    </ul>
   </div>
 </section>
 
@@ -338,20 +288,17 @@
   <div class="wrap split">
     <div>
       <h2>Your agents,<br>from anywhere.</h2>
-      <p class="sub" style="margin-bottom: 0">Answer them from the <a href="https://apps.apple.com/app/id6835669130" style="color: var(--accent)">iPhone app</a> or any browser at <a href="app/" style="color: var(--accent)">usepilothouse.com/app</a>. Scan one QR code in Pilothouse once and the phone stays paired: no account, no VPN to set up, end-to-end encrypted. (Already on Tailscale? That works too.)</p>
+      <p class="sub" style="margin-bottom: 0">Use the <a href="https://apps.apple.com/app/id6835669130" style="color: var(--accent)">iPhone app</a> or any browser at <a href="/app/" style="color: var(--accent)">usepilothouse.com/app</a>. Scan one QR code once: no account, no VPN to set up. (Already on Tailscale? That works too.)</p>
       <ul class="checks">
-        <li><b>Every agent, one list.</b> What needs you is on top, across all your computers and servers.</li>
         <li><b>The live terminal</b>, exactly as on your desktop, with the keys an agent needs (Esc, arrows, Tab, Ctrl+C).</li>
-        <li><b>Approve safely.</b> The agent’s own options as buttons. Risky commands (rm -rf, force-push, deploy, sudo) take two taps and Face ID; a tap on a prompt that changed meanwhile is refused.</li>
-        <li><b>Usage.</b> How much of Claude Code’s 5-hour and weekly limits (and Codex’s) you have used, with reset times. The bar fills as you use it up.</li>
-        <li><b>Agent debate from your phone.</b> Pick the agents and a question, follow their turns, stop it any time. Read-only, each agent on its own account.</li>
-        <li><b>Changes and to-dos.</b> A tab’s uncommitted diff; a project’s TODOs and open checkboxes.</li>
+        <li><b>Approve safely.</b> Risky commands (rm -rf, force-push, deploy, sudo) take two taps, and Face ID on the iPhone. A tap on a prompt that changed meanwhile is refused.</li>
+        <li><b>Out of plan usage?</b> Continue with another agent, or when the limit resets. In the web app now, in the iPhone app with its next update.</li>
+        <li><b>See where things stand.</b> Uncommitted changes, to-dos, and how much of your Claude Code and Codex limits is used.</li>
         <li><b>Talk instead of typing</b>, recognised on the iPhone. <b>Widgets</b> on the home and lock screen.</li>
-        <li><b>Auto-approve rules</b> for the commands you always allow. Never for risky ones.</li>
-        <li><b>View-only links</b> to let someone watch, and a <b>server mode</b> for agents on a Linux box or VPS.</li>
+        <li><b>View-only links</b> to let someone watch without being able to act.</li>
       </ul>
       <a class="btn primary" href="https://apps.apple.com/app/id6835669130" style="margin-top: 18px; display: inline-flex">Get the iPhone app</a>
-      <a class="btn web" href="app/" style="margin-top: 18px; display: inline-flex">Open the web app</a>
+      <a class="btn web" href="/app/" style="margin-top: 18px; display: inline-flex">Open the web app</a>
     </div>
     <div class="phone" role="img" aria-label="The Pilothouse iPhone app: one agent waiting for approval, two working, and plan usage">
       <div class="screen">
@@ -366,7 +313,7 @@
         </div>
         <div class="lbl">Agents</div>
         <div class="row"><b>api-server</b><span class="st" style="color: var(--accent)">working</span><div class="ag">Claude Code</div></div>
-        <div class="row"><b>docs</b><span class="st" style="color: var(--muted)">idle</span><div class="ag">Gemini CLI</div></div>
+        <div class="row"><b>docs</b><span class="st" style="color: var(--muted)">idle</span><div class="ag">Antigravity</div></div>
         <div class="lbl">Usage</div>
         <div class="row">
           <b>Claude Code</b>
@@ -407,7 +354,7 @@
     <div class="grid">
       <div class="card"><h3>On your machine</h3><p>Voice is transcribed locally. Usage limits are read from files the agent CLIs already keep.</p></div>
       <div class="card"><h3>Between your devices</h3><p>End-to-end encrypted with keys only your computer and your paired devices hold. The relay in between only passes sealed messages and keeps nothing. Each device has its own key you can remove any time.</p></div>
-      <div class="card"><h3>Read the code</h3><p>MIT licensed, every line on GitHub. <a href="privacy.html" style="color: var(--accent)">Privacy policy</a>.</p></div>
+      <div class="card"><h3>Read the code</h3><p>MIT licensed, every line on GitHub. <a href="/privacy.html" style="color: var(--accent)">Privacy policy</a>.</p></div>
     </div>
   </div>
 </section>
@@ -415,14 +362,14 @@
 <section id="faq" class="faq">
   <div class="wrap">
     <h2>Questions</h2>
-    <details><summary>Does my code leave my computer?</summary><p>No. Your code, prompts and terminal output stay on your computer and the devices you paired. When you use the phone or the web app, every message is end-to-end encrypted, so the relay in between only passes sealed messages it can’t read. Details are on the <a href="security.html">security page</a>.</p></details>
+    <details><summary>Does my code leave my computer?</summary><p>No. Your code, prompts and terminal output stay on your computer and the devices you paired. When you use the phone or the web app, every message is end-to-end encrypted, so the relay in between only passes sealed messages it can’t read. Details are on the <a href="/security.html">security page</a>.</p></details>
     <details><summary>Do I need an API key or a new account?</summary><p>No. Pilothouse runs the agent CLIs you already use, with their own logins and plans. There is no Pilothouse account, and it never reads your agents’ credentials.</p></details>
-    <details><summary>Which agents does it work with?</summary><p>Claude Code, Codex, Gemini CLI, Antigravity and opencode. Each tab runs one of them in a real terminal, with the model and flags you pick.</p></details>
+    <details><summary>Which agents does it work with?</summary><p>Claude Code, Codex, Antigravity and opencode. Each tab runs one of them in a real terminal, with the model and flags you pick. Gemini CLI, which Google replaced with Antigravity, still works if you have it installed with a paid API key or a company licence.</p></details>
     <details><summary>Can someone else approve commands on my computer?</summary><p>Only a device you paired with a one-time QR code and then allowed on the computer after checking the security code. Risky commands such as rm -rf or a force-push need two taps (and Face ID on the iPhone), and you can remove a device any time.</p></details>
     <details><summary>Does it change how my agents behave?</summary><p>No. It starts the real CLI in a real terminal, exactly as you would. Flags that let an agent act without asking are off by default and shown in red when you turn them on.</p></details>
     <details><summary>Do I need the phone?</summary><p>No. The desktop app works on its own, and remote control stays off until you turn it on in Settings.</p></details>
     <details><summary>Is it really free? What’s the catch?</summary><p>It’s free and MIT licensed. I built it for my own work, it costs nothing to run, and there is no paid plan, no ads and no data collection. You still pay your agent providers as usual.</p></details>
-    <details><summary>Why does Windows show a warning?</summary><p>The Windows build isn’t code-signed yet, so SmartScreen asks once: click More info, then Run anyway (<a href="support.html#windows">more on this</a>). The macOS app is signed and notarized by Apple.</p></details>
+    <details><summary>Why does Windows show a warning?</summary><p>The Windows build isn’t code-signed yet, so SmartScreen asks once: click More info, then Run anyway (<a href="/support.html#windows">more on this</a>). The macOS app is signed and notarized by Apple.</p></details>
   </div>
 </section>
 
@@ -444,9 +391,9 @@
     <span>
       <a href="https://github.com/aemresrbyk/pilothouse" class="released">GitHub</a>
       <a href="https://www.producthunt.com/@aemresrbyk">Product Hunt</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="security.html">Security</a>
-      <a href="support.html">Support</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/security.html">Security</a>
+      <a href="/support.html">Support</a>
       <a href="mailto:aemresrbyk@gmail.com">Contact: aemresrbyk@gmail.com</a>
     </span>
   </div>
